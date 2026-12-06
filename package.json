@@ -1,0 +1,42 @@
+{
+  "name": "rentabilidad-cod",
+  "version": "1.0.0",
+  "description": "Rentabilidad real de dropshipping contraentrega (Meta Ads + eFlow + Dropi + liquidaciones COD)",
+  "scripts": {
+    "dev": "APP_ENV=demo tsx watch server/src/api/server.ts",
+    "start": "tsx server/src/api/server.ts",
+    "worker": "tsx server/src/jobs/worker.ts",
+    "migrate": "tsx server/src/db/migrate.ts",
+    "seed:demo": "APP_ENV=demo tsx server/src/demo/seed.ts",
+    "admin": "tsx server/src/admin.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
+    "test": "APP_ENV=test vitest run",
+    "web:dev": "vite --config web/vite.config.ts",
+    "web:build": "vite build --config web/vite.config.ts",
+    "docs:metrics": "tsx scripts/gen-metricas.ts"
+  },
+  "dependencies": {
+    "@fastify/multipart": "^10.1.9",
+    "@fastify/static": "^11.0.0",
+    "exceljs": "^4.4.0",
+    "fastify": "^5.12.8",
+    "papaparse": "^5.7.1",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/papaparse": "^5.5.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}
