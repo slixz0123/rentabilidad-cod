@@ -85,3 +85,8 @@ liquidación antes de entrega, paginación/throttling/token inválido de Meta, e
 - [Política de conciliación](docs/CONCILIACION.md)
 - [Runbook de errores](docs/RUNBOOK.md)
 - [Checklist de producción](docs/CHECKLIST_PRODUCCION.md)
+
+## Vista previa estática (solo demo)
+`npm run web:preview` genera `web/dist-preview/` con el modo `VITE_STATIC_DEMO`: el frontend lee `demo-data.json`
+(respuestas capturadas de la API en modo demo) en lugar de la API. Solo lectura: acciones, importaciones y exportaciones deshabilitadas.
+Opcional: `VITE_DEMO_TODAY` fija la fecha de referencia de los filtros para que coincida con la captura.

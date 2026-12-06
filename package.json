@@ -13,7 +13,8 @@
     "test": "APP_ENV=test vitest run",
     "web:dev": "vite --config web/vite.config.ts",
     "web:build": "vite build --config web/vite.config.ts",
-    "docs:metrics": "tsx scripts/gen-metricas.ts"
+    "docs:metrics": "tsx scripts/gen-metricas.ts",
+    "web:preview": "VITE_STATIC_DEMO=1 vite build --config web/vite.config.ts"
   },
   "dependencies": {
     "@fastify/multipart": "^10.1.9",

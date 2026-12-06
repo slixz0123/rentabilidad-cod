@@ -242,10 +242,11 @@ export async function buildServer() {
     const totals = await one(pool, `SELECT COALESCE(sum(amount_gross) FILTER (WHERE movement_type='COD_SETTLEMENT'),0)::float8 settled_gross, COALESCE(sum(fees),0)::float8 fees,
       COALESCE(sum(amount_net),0)::float8 net, count(*) FILTER (WHERE order_id IS NULL)::int unlinked FROM cod_settlement WHERE business_id=$1 AND (settled_at AT TIME ZONE $2)::date BETWEEN $3 AND $4`, [bid, tz, f.from, f.to]);
     const pending = await q(pool, `SELECT s.root_order_id, s.delivered_at, s.cod_amount, s.carrier, (SELECT string_agg(x.external_id, ', ') FROM order_external_reference x WHERE x.order_id=s.root_order_id) refs
-      FROM v_sale s JOIN v_sale_money m ON m.sale_id=s.sale_id WHERE s.business_id=$1 AND s.outcome='DELIVERED' AND m.settlement_count=0 ORDER BY s.delivered_at LIMIT 500`, [bid]);
+      FROM v_sale s WHERE s.business_id=$1 AND s.delivered_at IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM cod_settlement st JOIN orders x ON x.id=st.order_id WHERE x.economic_sale_id=s.sale_id AND st.movement_type='COD_SETTLEMENT') ORDER BY s.delivered_at LIMIT 500`, [bid]);
     const reconciliation = await one(pool, `SELECT COALESCE(sum(s.cod_amount),0)::float8 delivered_expected, COALESCE(sum(m.collected),0)::float8 collected, COALESCE(sum(m.settled),0)::float8 settled,
       count(*) FILTER (WHERE m.settlement_count>0 AND abs(m.settled - s.cod_amount) > 0.01)::int amount_mismatches
-      FROM v_sale s JOIN v_sale_money m ON m.sale_id=s.sale_id WHERE s.business_id=$1 AND s.outcome='DELIVERED' AND (s.delivered_at AT TIME ZONE $2)::date BETWEEN $3 AND $4`, [bid, tz, f.from, f.to]);
+      FROM v_sale s JOIN v_sale_money m ON m.sale_id=s.sale_id WHERE s.business_id=$1 AND s.delivered_at IS NOT NULL AND (s.delivered_at AT TIME ZONE $2)::date BETWEEN $3 AND $4`, [bid, tz, f.from, f.to]);
     return { filter: f, totals, reconciliation, rows, delivered_without_settlement: pending };
   });
 

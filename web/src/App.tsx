@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { api, getKey, setKey } from './api';
+import { api, getKey, setKey, STATIC_DEMO } from './api';
 import { Ctx, presetRange, SyncBar, type Filters, type Me } from './ui';
 import Summary from './pages/Summary';
 import { Campaigns, Funnel, Logistics, Products, Profitability } from './pages/Analytics';
@@ -35,13 +35,13 @@ export default function App() {
   const Page = (ROUTES.find((r) => r[0] === route) ?? ROUTES[0])[2];
   return (
     <Ctx.Provider value={{ me, filters, setFilters }}>
-      {me?.is_demo && <div className="demo-banner" role="status">DEMO DATA — datos ficticios de demostración. No representan ninguna cuenta real.</div>}
+      {me?.is_demo && <div className="demo-banner" role="status">DEMO DATA — datos ficticios de demostración. No representan ninguna cuenta real.{STATIC_DEMO ? ' Vista previa estática: solo lectura, sin conexiones ni acciones.' : ''}</div>}
       <div className="layout">
         <nav className="side" aria-label="Navegación">
           <h1>Rentabilidad COD</h1>
           {ROUTES.map(([k, l]) => <a key={k} href={`#/${k}`} className={route === k ? 'active' : ''}>{l}</a>)}
           <div className="small muted" style={{ padding: 10 }}>{me?.business.name}<br />{me?.user.email} · {me?.user.role}<br />
-            <a href="#/login" onClick={() => { setKey(''); setAuthed(false); }}>Salir</a></div>
+            {!STATIC_DEMO && <a href="#/login" onClick={() => { setKey(''); setAuthed(false); }}>Salir</a>}</div>
         </nav>
         <main>{me && <><SyncBar /><Page /></>}</main>
       </div>

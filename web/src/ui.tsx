@@ -8,7 +8,7 @@ export const useApp = () => useContext(Ctx);
 
 const fmtDate = (d: Date, tz: string) => new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(d);
 export function presetRange(p: string, tz: string): { from: string; to: string } {
-  const now = new Date(); const t = fmtDate(now, tz); const day = 86400e3;
+  const now = import.meta.env.VITE_DEMO_TODAY ? new Date(String(import.meta.env.VITE_DEMO_TODAY)) : new Date(); const t = fmtDate(now, tz); const day = 86400e3;
   if (p === 'today') return { from: t, to: t };
   if (p === 'yesterday') { const y = fmtDate(new Date(now.getTime() - day), tz); return { from: y, to: y }; }
   if (p === '7d') return { from: fmtDate(new Date(now.getTime() - 6 * day), tz), to: t };
